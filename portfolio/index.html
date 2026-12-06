@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansy Yassin — Ansy Group | أعمال ومعاينات</title>
+<meta name="description" content="أعمال ومعاينات مواقع أعددتها لشركات في السعودية والولايات المتحدة. معاينات لم تُسلَّم كعمل لعميل.">
+<style>
+  :root{
+    --ink:#0f1113; --panel:#15181b; --line:#262b30;
+    --cream:#efe9df; --muted:#a3a09a; --gold:#c9a227;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink); color:var(--cream);
+    font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.75; font-size:17px; overflow-x:hidden;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+  .brand{font-weight:700;letter-spacing:.14em;font-size:14px;white-space:nowrap}
+  .brand span{color:var(--gold)}
+  .brand small{display:block;letter-spacing:.05em;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}
+  .tag{font-size:12.5px;color:var(--muted);text-align:left;letter-spacing:.02em;min-width:0;max-width:100%}
+  @media(max-width:640px){
+    .top-in{flex-direction:column;align-items:flex-start;gap:10px}
+    .tag{display:none}
+  }
+
+  .hero{padding:72px 0 56px}
+  .eyebrow{font-size:12.5px;letter-spacing:.22em;color:var(--gold);margin-bottom:18px}
+  h1{font-size:clamp(30px,5.2vw,52px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{margin-top:22px;max-width:64ch;color:#cfc9bf;font-size:17.5px}
+  .lead strong{color:var(--cream);font-weight:600}
+
+  section{padding:8px 0 0}
+  h2{font-size:13px;letter-spacing:.2em;color:var(--muted);font-weight:600;margin:44px 0 20px}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px 24px;display:flex;flex-direction:column;gap:12px;
+  }
+  .card .kicker{font-size:11.5px;letter-spacing:.16em;color:var(--muted)}
+  .card h3{font-size:21px;font-weight:700;line-height:1.4}
+  .card p{color:#c6c0b6;font-size:15.5px}
+  .card .measure{color:var(--cream);font-size:15.5px;border-right:2px solid var(--gold);padding-right:12px}
+  .label{
+    display:inline-block;font-size:12px;letter-spacing:.02em;color:#d8cf9c;
+    background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);
+    border-radius:999px;padding:4px 11px;align-self:flex-start;
+  }
+  .card a.live{
+    color:var(--gold);text-decoration:none;font-size:15px;font-weight:600;
+    border-bottom:1px solid rgba(201,162,39,.45);align-self:flex-start;padding-bottom:2px;
+  }
+  .card a.live:hover{border-bottom-color:var(--gold)}
+  .nolink{font-size:14px;color:var(--muted)}
+
+  .how{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+  @media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how div{border-top:1px solid var(--line);padding-top:14px}
+  .how b{display:block;font-size:15px;margin-bottom:6px}
+  .how span{color:var(--muted);font-size:14.5px}
+
+  .limits{margin:44px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+  .limits h3{font-size:16px;margin-bottom:12px}
+  .limits ul{list-style:none;display:grid;gap:9px}
+  .limits li{color:#c6c0b6;font-size:15.5px;padding-right:20px;position:relative}
+  .limits li::before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;background:var(--gold);border-radius:50%}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer b{color:var(--cream);letter-spacing:.1em;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">ANSY <span>GROUP</span><small>Ansy Yassin</small></div>
+    <div class="tag">مواقع عربية سريعة · صفحات هبوط · إصلاح العرض على الجوال</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">أعمال ومَعاينات</div>
+    <h1>مواقع تُفتح من اللحظة الأولى،<br>وتعمل على الجوال <em>بلا خروج عن الشاشة</em>.</h1>
+    <p class="lead">
+      كل عمل في هذه الصفحة أعددتُه بنفسي. بعضها <strong>نسخة معاينة</strong> عرضتُها على شركة لتُرى الفكرة قبل أي اتفاق،
+      ولم تُسلَّم كعمل لعميل ولم تُطلب من الشركة. هذا مكتوب في كل بطاقة، لا في الحاشية.
+    </p>
+  </div>
+
+  <h2>الأعمال</h2>
+  <div class="cards">
+
+    <article class="card">
+      <div class="kicker">موقع تعريفي · إنجليزي · بناء منازل</div>
+      <h3>Canelli Construction</h3>
+      <span class="label">نسخة معاينة أعددتُها أنا — لم تُسلَّم كعمل لعميل ولم تُطلب من الشركة</span>
+      <p>نسخة إنجليزية أعددتها لعرضها على شركة بناء منازل في شارلوت. الترتيب: الخدمات أولًا، ثم الأعمال، ثم وسيلة تواصل واحدة واضحة.</p>
+      <a class="live" href="https://ansygroup.github.io/preview/canelli/" target="_blank" rel="noopener">افتح المعاينة ↗</a>
+    </article>
+
+    <article class="card">
+      <div class="kicker">صفحة رئيسية · عربي · مقاولات</div>
+      <h3>إرس الرياض للمقاولات</h3>
+      <span class="label">نسخة معاينة أعددتُها أنا — لم تُسلَّم كعمل لعميل ولم تُطلب من الشركة</span>
+      <p class="measure">قياس موقعهم الأصلي على شاشة 390 بكسل: الصفحة تعرض 413 بكسل، أي 23 بكسل خارج الشاشة. في النسخة التي أعددتها يطابق العرض الشاشة، والزر الأساسي داخل أول شاشة.</p>
+      <p>أعدت بناء الصفحة الرئيسية بنفس محتواهم وصورهم، بلا حذف شيء من عملهم.</p>
+      <span class="nolink">النسخة الكاملة تُعرض عند الطلب.</span>
+    </article>
+
+    <article class="card">
+      <div class="kicker">صفحة خدمة · عربي · واتساب</div>
+      <h3>صفحة خدمة «شاتورة»</h3>
+      <span class="label">صفحة خدمة من تصميمي وتنفيذي</span>
+      <p>صفحة تعريفية بخدمة رَدّ آلي على واتساب: خطوات التركيب، ما تحصل عليه، ولقطات من الأداة وهي تعمل.</p>
+      <p>الرد الآلي أداة جاهزة أرَكّبها وأضبطها، وليست برنامجًا أكتبه من الصفر — وهذا مكتوب في الصفحة نفسها.</p>
+      <span class="nolink">الصفحة الكاملة تُعرض عند الطلب.</span>
+    </article>
+
+  </div>
+
+  <h2>كيف أعمل</h2>
+  <div class="how">
+    <div><b>١. أقيس</b><span>زمن أول رد من السيرفر، وعرض الصفحة على شاشة جوال، وحجم ما يصل قبل ظهور المحتوى.</span></div>
+    <div><b>٢. أبني معاينة</b><span>نسخة من صفحتكم بمحتواكم وصوركم، بلا حذف شيء من عملكم.</span></div>
+    <div><b>٣. تُقررون بعدها</b><span>ترون المعاينة قبل الحديث عن السعر. الدفع عبر ضمان المنصة، والمرحلة الأولى تُسلَّم كمعاينة.</span></div>
+  </div>
+
+  <div class="limits">
+    <h3>ما لا أضمنه</h3>
+    <ul>
+      <li>ترتيبًا في محركات البحث، أو زيادة في المبيعات، أو نتيجة إعلانية.</li>
+      <li>سرعة أعلى مما تسمح به استضافة موقعكم نفسها.</li>
+      <li>إصلاح نظام إدارة محتوى مغلق لا يسمح بتعديل القالب.</li>
+      <li>أن يجيب الرد الآلي عن كل سؤال، أو أن يعمل بلا مراجعة بشرية في الحالات الخاصة.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <b>ANSY YASSIN — ANSY GROUP</b>
+    <span>كل رقم في هذه الصفحة مقيس على الموقع المعني، والقياس متاح عند الطلب.</span>
+  </footer>
+
+</main>
+</body>
+</html>
