@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canelli Construction — Custom Home Builders in Charlotte, NC</title>
+<meta name="description" content="Custom homes, additions and remodels in Charlotte, NC. Design, permit and build under one roof, with 20 years of experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12141a; --ink-2:#1b1e26; --paper:#f7f4ef; --paper-2:#efe9e0;
+  --copper:#b8632f; --copper-soft:#c9773f; --muted:#6b6660; --line:rgba(18,20,26,.12);
+  --max:1180px;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;margin:0;line-height:1.05}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--copper)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;padding:14px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
+.brand svg{width:34px;height:34px;flex:0 0 auto}
+.brand b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.06em;display:block;line-height:1}
+.brand span{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;opacity:.7;margin-top:3px}
+.nav{display:none;gap:26px;font-size:13.5px;color:rgba(255,255,255,.86);transition:color .35s}
+.nav a{position:relative;padding:4px 0}
+.nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;transition:width .3s}
+.nav a:hover:after{width:100%}
+.head-cta{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;transition:.3s}
+.head-cta:hover{background:#fff;color:var(--ink);border-color:#fff}
+header.solid{background:rgba(247,244,239,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+header.solid .brand,header.solid .nav{color:var(--ink)}
+header.solid .head-cta{border-color:rgba(18,20,26,.25);color:var(--ink)}
+header.solid .head-cta:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;background:#0d0f13}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:heroIn 1.6s ease-out forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,12,16,.72) 0%,rgba(10,12,16,.25) 38%,rgba(10,12,16,.82) 100%)}
+.hero .inner{position:relative;z-index:2;padding:0 0 54px;width:100%}
+.hero h1{color:#fff;font-size:clamp(2.5rem,9vw,4.9rem);max-width:15ch}
+.hero h1 em{font-style:italic;color:#e9c9a8}
+.hero p{color:rgba(255,255,255,.82);max-width:46ch;margin:18px 0 0;font-weight:300;font-size:clamp(15px,3.7vw,17.5px)}
+.hero .kicker{color:#e9c9a8;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 26px;font-size:14.5px;font-weight:500;letter-spacing:.01em;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--copper);color:#fff}
+.btn-solid:hover{background:var(--copper-soft)}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+.scroll-cue{position:absolute;right:20px;bottom:22px;z-index:2;color:rgba(255,255,255,.65);font-size:10px;letter-spacing:.24em;text-transform:uppercase;writing-mode:vertical-rl;display:none}
+
+/* stats */
+.stats{background:var(--ink);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.stat{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:baseline;gap:14px}
+.stat:last-child{border-bottom:0}
+.stat b{font-family:var(--display);font-size:30px;font-weight:400;color:#e9c9a8;min-width:74px}
+.stat span{font-size:13.5px;color:rgba(255,255,255,.72)}
+
+/* sections */
+section{padding:64px 0}
+.sec-head{max-width:60ch}
+.sec-head h2{font-size:clamp(1.9rem,6.4vw,3rem);margin-top:10px}
+.sec-head p{color:var(--muted);margin:16px 0 0;font-size:15.5px}
+
+/* about */
+.about{display:grid;gap:28px}
+.about-photo{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/5}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:11.5px;letter-spacing:.04em;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+.quote-line{font-family:var(--display);font-size:clamp(1.3rem,4.4vw,1.85rem);line-height:1.3;margin:0 0 18px}
+.about p{color:#3c3934;font-size:15.5px;margin:0 0 14px}
+
+/* services */
+.services{background:var(--paper-2)}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.card{background:var(--paper-2);padding:26px 22px;position:relative;transition:background .3s}
+.card:hover{background:var(--paper)}
+.card .num{font-size:11px;letter-spacing:.18em;color:var(--copper);font-weight:500}
+.card h3{font-size:1.28rem;margin:10px 0 8px}
+.card p{margin:0;color:#4b4741;font-size:14px;line-height:1.55}
+
+/* gallery */
+.gal{display:grid;gap:12px;margin-top:34px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#ddd;border-radius:2px}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:6px 11px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+
+/* process */
+.process{background:var(--ink);color:#fff}
+.process .sec-head p{color:rgba(255,255,255,.62)}
+.steps{margin-top:34px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+.step:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.step b{font-family:var(--display);font-size:22px;color:#e9c9a8;font-weight:400}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{margin:0;color:rgba(255,255,255,.66);font-size:14px}
+
+/* area */
+.area-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.area-list li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#3c3934;background:#fff}
+
+/* form */
+.contact{background:var(--paper-2)}
+.form{display:grid;gap:14px;margin-top:28px}
+.field{display:grid;gap:6px}
+label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{font-family:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:2px;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
+textarea{min-height:104px;resize:vertical}
+.form .btn{border:0;cursor:pointer;width:100%}
+.fineprint{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:44px 0 96px;font-size:14px}
+footer .cols{display:grid;gap:26px}
+footer b{color:#fff;font-family:var(--display);font-weight:400;font-size:19px;display:block;margin-bottom:8px}
+footer a:hover{color:#e9c9a8}
+.prev-note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:rgba(255,255,255,.42)}
+
+/* mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;font-size:14px;font-weight:500;background:var(--ink);color:#fff}
+.bar a.call{background:var(--copper)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero img{animation:none;transform:none}}
+
+@media (min-width:720px){
+  section{padding:86px 0}
+  .stats .wrap{grid-template-columns:repeat(3,1fr);gap:0}
+  .stat{border-bottom:0;border-right:1px solid rgba(255,255,255,.12);padding:30px 0;flex-direction:column;align-items:flex-start;gap:4px}
+  .stat:last-child{border-right:0}
+  .stat b{font-size:38px;min-width:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(2,1fr);gap:16px}
+  .gal .wide{grid-column:span 2}
+  .gal .wide img{aspect-ratio:21/9}
+  .form{grid-template-columns:1fr 1fr}
+  .form .full{grid-column:1/-1}
+  .form .btn{width:auto;justify-self:start;padding:15px 34px}
+  footer .cols{grid-template-columns:1.4fr 1fr 1fr}
+  .bar{display:none}
+  footer{padding-bottom:44px}
+  .scroll-cue{display:block}
+}
+@media (min-width:960px){
+  .nav{display:flex}
+  .hero{min-height:100svh}
+  .about{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal .wide{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr;column-gap:56px}
+  .step:nth-child(2){border-top:1px solid rgba(255,255,255,.14)}
+  .contact .inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .form{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Canelli Construction home">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4 34 12v16L20 36 6 28V12L20 4Z" stroke="currentColor" stroke-width="1.4"/><path d="M20 12v16M13 16v8M27 16v8" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span><b>CANELLI</b><span>Construction</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#area">Service area</a>
+    </nav>
+    <a class="head-cta" href="tel:+19809498800">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>
+      980-949-8800
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="1-hero.webp" alt="Completed custom home with stone and brick facade in Charlotte, NC" fetchpriority="high">
+    <div class="inner wrap">
+      <p class="kicker">Charlotte, NC · Design · Permit · Build</p>
+      <h1>Custom homes built for <em>the way you live</em>.</h1>
+      <p>Twenty years of residential and commercial construction in Charlotte and the surrounding areas. One team from the first drawing to the final walkthrough.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#quote">Get a free quote</a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+    </div>
+    <span class="scroll-cue">Scroll</span>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>20</b><span>Years building in the US and Europe</span></div>
+      <div class="stat"><b>1</b><span>Team for design, permits and construction</span></div>
+      <div class="stat"><b>10+</b><span>Communities served around Charlotte</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="rv">
+        <p class="kicker">Who we are</p>
+        <p class="quote-line" style="margin-top:14px">We don't just build houses. We build the home your family keeps.</p>
+        <p>Canelli Construction is a custom home builder based in Charlotte, North Carolina. Over 20 years we have worked in residential and commercial construction across Europe and the United States, and built our name on craftsmanship, straight communication and a client-first approach.</p>
+        <p>That means one point of contact, a clear scope before anything is signed, and a schedule you can hold us to. Whether you are designing a new home, expanding the one you have, or developing a commercial property, the work is planned before it is priced.</p>
+      </div>
+      <figure class="about-photo rv">
+        <img src="2-kitchen.webp" alt="Finished kitchen with walnut island and white cabinetry built by Canelli Construction" loading="lazy">
+        <figcaption>Finished interior — custom cabinetry and millwork</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">What we build</p>
+        <h2>Seven ways we can take a project off your hands.</h2>
+        <p>Every service runs the same way: scope first, fixed decisions before construction, one team accountable for the result.</p>
+      </div>
+      <div class="grid">
+        <div class="card rv"><p class="num">01</p><h3>Custom home building</h3><p>Full-service design and build, from lot and plans to the last finish. Materials guidance, efficient timelines, energy-efficient detailing for Charlotte summers.</p></div>
+        <div class="card rv"><p class="num">02</p><h3>Turnkey homes</h3><p>Design, permitting, construction and finishing handled end to end, so all that is left for you is moving in.</p></div>
+        <div class="card rv"><p class="num">03</p><h3>Home additions</h3><p>Bedrooms, sunrooms and second-storey additions that join the existing structure cleanly instead of looking added on.</p></div>
+        <div class="card rv"><p class="num">04</p><h3>Remodeling</h3><p>Kitchens, baths and whole-home renovations built around how the space actually gets used, not just how it photographs.</p></div>
+        <div class="card rv"><p class="num">05</p><h3>ADU construction</h3><p>Accessory dwelling units for family, guests or rental income, designed and permitted to Charlotte code.</p></div>
+        <div class="card rv"><p class="num">06</p><h3>Commercial construction</h3><p>Office, retail and mixed-use fit-outs and build-outs for business owners and developers across the metro.</p></div>
+        <div class="card rv"><p class="num">07</p><h3>Residential development</h3><p>Single-family subdivisions and multi-unit projects with developers and investors, delivered on schedule and on budget.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">Selected work</p>
+        <h2>Real projects, photographed on site.</h2>
+        <p>New builds, additions and interiors around Charlotte. Ask us for references on any of these.</p>
+      </div>
+      <div class="gal">
+        <figure class="wide rv"><img src="3-aerial.webp" alt="Aerial view of a completed home with new roof and landscaped garden" loading="lazy"><figcaption>Completed custom home</figcaption></figure>
+        <figure class="rv"><img src="4-newbuild.webp" alt="New single-storey home under construction with roof installed" loading="lazy"><figcaption>New build — roof stage</figcaption></figure>
+        <figure class="rv"><img src="5-addition.webp" alt="Home addition under construction with crew working on siding" loading="lazy"><figcaption>Home addition</figcaption></figure>
+        <figure class="rv"><img src="6-framing.webp" alt="Aerial view of a house frame during construction" loading="lazy"><figcaption>Framing</figcaption></figure>
+        <figure class="rv"><img src="7-interior.webp" alt="Interior during drywall stage with cathedral ceiling" loading="lazy"><figcaption>Interior build-out</figcaption></figure>
+        <figure class="rv"><img src="1-hero.webp" alt="Completed custom home with stone and brick facade" loading="lazy"><figcaption>Completed custom home</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">How it works</p>
+        <h2>Four stages, no surprises.</h2>
+        <p>You always know what is decided, what it costs and what happens next.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><b>01</b><div><h3>Conversation and site visit</h3><p>We look at the property, talk through the budget range and confirm whether the project is feasible before anyone spends on drawings.</p></div></div>
+        <div class="step rv"><b>02</b><div><h3>Design and selections</h3><p>Layouts, materials and finishes resolved together with cost, so the design you approve is the one that gets built.</p></div></div>
+        <div class="step rv"><b>03</b><div><h3>Permits and engineering</h3><p>Construction drawings, engineering and permits handled by us with the city and county.</p></div></div>
+        <div class="step rv"><b>04</b><div><h3>Build and walkthrough</h3><p>One crew, one schedule, weekly updates, and a punch list closed before we hand over the keys.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="area">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">Where we work</p>
+        <h2>Serving Charlotte and the surrounding communities.</h2>
+        <p>Based in Charlotte. If your lot is inside the metro, we have probably built nearby.</p>
+      </div>
+      <ul class="area-list rv">
+        <li>Charlotte</li><li>Myers Park</li><li>SouthPark</li><li>Ballantyne</li><li>Matthews</li><li>Huntersville</li><li>Belmont</li><li>Concord</li><li>Lake Norman</li><li>Waxhaw</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quote" class="contact">
+    <div class="wrap inner">
+      <div class="sec-head rv">
+        <p class="kicker">Start here</p>
+        <h2>Tell us about the project.</h2>
+        <p>Send the basics and we will come back with next steps and a time to walk the property. No charge for the first visit or the estimate.</p>
+        <p style="margin-top:22px"><a href="tel:+19809498800" style="font-family:var(--display);font-size:1.5rem;color:var(--ink)">980-949-8800</a><br><a href="mailto:contact@canelliconstruction.com" style="color:var(--muted);font-size:14px">contact@canelliconstruction.com</a></p>
+      </div>
+      <form class="form rv" id="qf" novalidate>
+        <div class="field"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="t">Project type</label>
+          <select id="t" name="type">
+            <option>Custom home</option><option>Addition</option><option>Remodel</option><option>ADU</option><option>Commercial</option><option>Development</option><option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field full"><label for="m">About the project</label><textarea id="m" name="message" placeholder="Location, rough size, and when you would like to start."></textarea></div>
+        <div class="full"><button class="btn btn-solid" type="submit">Request my quote</button>
+          <p class="fineprint">This sends an email to Canelli Construction with your details.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Canelli Construction</b>Custom homes, additions and remodels in Charlotte, NC. Design, permit and build under one roof.</div>
+      <div><b>Contact</b><a href="tel:+19809498800">980-949-8800</a><br><a href="mailto:contact@canelliconstruction.com">contact@canelliconstruction.com</a></div>
+      <div><b>Services</b><a href="#services">Custom homes</a><br><a href="#services">Additions &amp; remodels</a><br><a href="#services">ADUs</a><br><a href="#services">Commercial</a></div>
+    </div>
+    <p class="prev-note">Design preview prepared for Canelli Construction. This is a concept page, not the live canelliconstruction.com website. Photos are the company's own project photos.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="call" href="tel:+19809498800">Call now</a>
+  <a href="#quote">Get a quote</a>
+</div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>{hdr.classList.toggle('solid',scrollY>60)},{passive:true});
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('qf').addEventListener('submit',function(e){
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('n')||!g('p')){alert('Please add your name and a phone number.');return;}
+  const body='Name: '+g('n')+'\nPhone: '+g('p')+'\nProject type: '+document.getElementById('t').value+'\n\n'+document.getElementById('m').value;
+  location.href='mailto:contact@canelliconstruction.com?subject='+encodeURIComponent('Website quote request — '+g('n'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
