@@ -60,7 +60,7 @@
       return { text: pick(['أهلاً بيك في ' + C.shortName + '\nتحب تعرف الخدمات والأسعار، المواعيد، ولا تحجز ميعاد؟',
         'أنا مساعد ' + C.shortName + '. اسألني عن الخدمات، الأسعار، المواعيد أو العنوان.']) };
 
-    if (has(t, ['شكرا', 'متشكر', 'تسلم', 'ميرسي'])) return { text: 'العفو 🌿 تحت أمرك في أي وقت.' };
+    if (has(t, ['شكرا', 'متشكر', 'تسلم', 'ميرسي'])) return { text: 'العفو، تحت أمرك في أي وقت.' };
     if (has(t, ['باي', 'سلام عليكم ورحمه', 'مع السلامه'])) return { text: 'في رعاية الله، ونستناك في ' + C.shortName + '.' };
 
     if (has(t, ['طوارئ', 'نزيف', 'بيوجعني', 'بتوجعني', 'ضرسي بيوجعني']) || hasWord(t, ['وجع', 'الم', 'كسر', 'ورم', 'مكسور']))
@@ -73,7 +73,7 @@
       return { text: 'الأسعار بتتحدد بعد الكشف لأن كل حالة مختلفة، والكشف نفسه ' + (C.checkup || 'بيتقالك قبل ما تبدأ') + '.\n' + phoneLine(), chips: ['الخدمات', 'احجز ميعاد'] };
     }
 
-    if (has(t, ['مواعيد العمل', 'بتفتح', 'بتقفل', 'مفتوح', 'اجازه', 'الجمعه', 'بعد الضهر', 'بليل']) || hasWord(t, ['امتي', 'مواعيد', 'ساعات', 'وقت', 'تفتحوا', 'تقفلوا'])) {
+    if (has(t, ['مواعيد العمل', 'بتفتح', 'بتقفل', 'مفتوح', 'اجازه', 'الجمعه', 'بعد الضهر', 'بليل']) || hasWord(t, ['امتي', 'مواعيد', 'ساعات', 'ساعه', 'وقت', 'تفتحوا', 'تقفلوا', 'فاتحه', 'مفتوحه', '24'])) {
       return { text: 'مواعيد العمل:\n' + hoursLine() + '\n\nالحجز المسبق بيضمن إنك تدخل في ميعادك.', chips: ['احجز ميعاد', 'العنوان'] };
     }
 
@@ -101,6 +101,16 @@
     /* per-service detail match */
     var svc = (C.services || []).filter(function (s) { return t.indexOf(norm(s.name).split(' ')[0]) !== -1 && norm(s.name).split(' ')[0].length > 3; })[0];
     if (svc) return { text: svc.name + ': ' + svc.desc + (svc.price ? '\nالسعر: ' + svc.price : ''), chips: ['احجز ميعاد', 'المواعيد'] };
+
+    /* closest FAQ question */
+    var faqs = C.faqs || [];
+    var best = null, bestScore = 0;
+    faqs.forEach(function (f) {
+      var qw = norm(f.q).split(' ');
+      var score = qw.filter(function (w) { return w.length > 2 && W.indexOf(w) !== -1; }).length;
+      if (score > bestScore) { bestScore = score; best = f; }
+    });
+    if (best && bestScore >= 2) return { text: best.a, chips: ['احجز ميعاد', 'المواعيد'] };
 
     return { text: 'المعلومة دي مش عندي للأسف، ومش هخمّن فيها. أقدر أوصلك بالعيادة على ' + C.phone + ' أو أحجزلك ميعاد وأخليهم يردوا عليك.',
       chips: ['احجز ميعاد', 'التليفون'] };
