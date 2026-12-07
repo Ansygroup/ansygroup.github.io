@@ -46,7 +46,11 @@
     return (C.hours || []).map(function (h) { return h[0] + ': ' + h[1]; }).join('\n');
   }
   function addressLine() {
-    return C.address + (C.area ? ' — ' + C.area : '') + (C.city ? '، ' + C.city : '');
+    var out = [C.address];
+    var tail = (C.area ? C.area : '') + (C.city ? '، ' + C.city : '');
+    if (tail && C.address.indexOf(C.area) === -1) out.push(C.area);
+    if (C.city && C.address.indexOf(C.city) === -1) out.push(C.city);
+    return out.filter(Boolean).join('، ');
   }
   function phoneLine() {
     return 'التليفون: ' + C.phone + (C.whatsapp ? '\nواتساب: ' + C.whatsapp : '');
