@@ -220,8 +220,7 @@ footer.d-foot a{color:var(--accent);font-weight:600;text-decoration:underline;te
   .d-card{padding:var(--s2)}
   .d-actions .btn-ghost{display:none}
   .d-table th,.d-table td{padding:10px 12px;font-size:14px}
-  .dc-fab{inset-inline-end:12px;inset-block-end:12px;padding:12px 14px;font-size:14px}
-  footer.d-foot{padding-block-end:96px}
+  .dc-fab{display:none}
   .dc-panel{inset-inline:12px;inset-block-end:12px;width:auto;height:min(78vh,560px)}
 }
 @media(prefers-reduced-motion:reduce){
